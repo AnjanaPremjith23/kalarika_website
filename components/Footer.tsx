@@ -2,38 +2,45 @@ import Link from 'next/link';
 import { Logo } from './Nav';
 import { contact } from '@/lib/data';
 
-const col = (title: string, links: [string, string][]) => (
+const group = (title: string, links: [string, string][]) => (
   <div><h4>{title}</h4>{links.map(([l, h]) => <Link key={l} href={h}>{l}</Link>)}</div>
 );
 
 export default function Footer() {
   return (
     <footer className="footer">
-      <div className="wrap cols">
-        <div className="stack gap-20">
+      <div className="in">
+        <div className="brand">
           <Logo />
-          <p className="tagline" style={{ fontSize: 16, margin: 0 }}>Kalārika reflects the soul of Indian weddings. Everything expressed with quiet elegance and cultural depth.</p>
-          <div className="stack gap-4" style={{ fontSize: 15 }}>
-            <a href={`mailto:${contact.email}`}>Email: {contact.email}</a>
-            <a href={contact.phoneHref}>Phone: {contact.phone}</a>
-            <span style={{ fontSize: 13, color: 'var(--p2)' }}>{contact.hours}</span>
+          <p>Kalārika reflects the soul of Indian weddings. Everything expressed with quiet elegance and cultural depth</p>
+          <div className="social">
+            {[['YouTube', 'youtube'], ['Instagram', 'instagram'], ['X', 'x'], ['Facebook', 'facebook']].map(([n, f]) => <a key={f} href="#" aria-label={n}><img src={`/figma/${f}.svg`} alt="" /></a>)}
+          </div>
+          <div className="contact-lines">
+            <span>Email : <a href={`mailto:${contact.email}`} style={{ textDecoration: 'underline' }}>{contact.email}</a></span>
+            <span>Phone : <a href="tel:+910878465378">+910878465378</a>  |  <a href="tel:+918889444450">+918889444450</a></span>
+            <small>Available Everyday 9AM-6PM</small>
           </div>
         </div>
-        <div className="col-group">
-          {col('Site Map', [['Home page', '/'], ['About Us', '/about/'], ['Our Services', '/services/'], ['Plan Wedding', '/plan-wedding/'], ['Blogs', '/blogs/'], ['Careers', '/careers/'], ['Contact Us', '/contact/']])}
-        </div>
-        <div className="col-group">
-          {col('About Us', [['About Kalārika', '/about/'], ['Artisan Collective', '/about/artisan-collective/'], ['Our Social Impact', '/about/social-impact/']])}
-          {col('Our Works', [['Gallery', '/gallery/'], ['Weddings by Kalārika', '/weddings/']])}
-          {col('Careers', [['Apply as Artisan', '/join-as-artisan/'], ['Apply as Employee', '/careers/']])}
-        </div>
-        <div className="col-group">
-          {col('Log in', [['For couples', '/login/couple/'], ['For artisans', '/login/artisan/']])}
-          {col('Help', [['Contact Us', '/contact/'], ['FAQ', '/services/#faq'], ['Report an Issue', '/contact/']])}
-          <a href="#top" className="btn gold-out sm" style={{ width: 'fit-content' }}>Back to top</a>
+        <div className="cols">
+          <div className="col">
+            {group('Site Map', [['Home page', '/'], ['About Us', '/about/'], ['Our Services', '/services/'], ['Plan Wedding', '/plan-wedding/'], ['Blogs', '/blogs/'], ['Careers', '/careers/'], ['Contact Us', '/contact/']])}
+            {group('About Us', [['About Kalārika', '/about/'], ['Artisan Collective', '/about/artisan-collective/'], ['Our Social Impact', '/about/social-impact/']])}
+            {group('Our Services', [['Our Services', '/services/']])}
+          </div>
+          <div className="col">
+            {group('Plan Wedding', [['Plan Wedding', '/plan-wedding/']])}
+            {group('Careers', [['Apply as Artisans', '/join-as-artisan/'], ['Apply as Employee', '/careers/']])}
+            {group('Our Works', [['Gallery', '/gallery/'], ['Weddings by Kalārika', '/weddings/']])}
+            {group('Blogs', [['Blogs', '/blogs/']])}
+          </div>
+          <div className="col">
+            {group('Legal', [['Privacy Policy', '/legal/#privacy'], ['Terms of Service', '/legal/#terms'], ['Cancellation Policy', '/legal/#cancellation'], ['Refund Policy', '/legal/#refund']])}
+            {group('Help', [['Contact Us', '/contact/'], ['FAQ', '/services/#faq'], ['Report an Issue', '/contact/']])}
+          </div>
+          <a href="#top" className="btn gold-out top-btn">Back to top</a>
         </div>
       </div>
-      <div className="wrap" style={{ marginTop: 40, fontSize: 13, color: 'var(--p2)' }}>© {new Date().getFullYear()} Kalārika. All rights reserved.</div>
     </footer>
   );
 }
