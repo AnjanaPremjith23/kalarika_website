@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="extending cultural relevance">
+<circle id="Ellipse 67" cx="30" cy="30" r="30" fill="#6B0204"/>
+<path id="Vector" d="M30.0006 26.2825C27.9472 26.2825 26.2825 27.9472 26.2825 30.0006C26.2825 32.0541 27.9472 33.7188 30.0006 33.7188C32.0541 33.7188 33.7187 32.0541 33.7187 30.0006C33.7187 27.9472 32.0541 26.2825 30.0006 26.2825Z" fill="#F6C892"/>
+<mask id="stroke0_0_433" fill="white">
+<path d="M45.3183 30.0004C45.3183 33.2664 38.4601 35.9139 30 35.9139C21.54 35.9139 14.6818 33.2664 14.6818 30.0004C14.6818 26.7345 21.54 24.0869 30 24.0869C38.4601 24.0869 45.3183 26.7345 45.3183 30.0004Z"/>
+</mask>
+<ellipse id="Ellipse 110" cx="30" cy="30.0004" rx="15.3183" ry="5.91352" stroke-width="4" stroke="#F6C892" mask="url(#stroke0_0_433)"/>
+<mask id="stroke1_0_433" fill="white">
+<path d="M52.9782 30.0002C52.9782 34.8991 42.6909 38.8704 30.0008 38.8704C17.3108 38.8704 7.02344 34.8991 7.02344 30.0002C7.02344 25.1012 17.3108 21.1299 30.0008 21.1299C42.6909 21.1299 52.9782 25.1012 52.9782 30.0002Z"/>
+</mask>
+<ellipse id="Ellipse 111" cx="30.0008" cy="30.0002" rx="22.9774" ry="8.87027" stroke-width="4" stroke="#F6C892" mask="url(#stroke1_0_433)"/>
+</g>
+</svg>

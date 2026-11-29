@@ -67,5 +67,5 @@ export function WhatsApp({ label = 'Chat on WhatsApp', className = 'btn' }: { la
 }
 
 export function Faqs({ items }: { items: { q: string; a: string }[] }) {
-  return <div className="stack gap-12">{items.map((f) => <details key={f.q} className="faq"><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>;
+  return <div className="faq-list">{items.map((f) => <details key={f.q} className="faq"><summary><span>{f.q}</span><img src="/figma/chevron-maroon.svg" alt="" width={24} height={24} /></summary><p>{f.a}</p></details>)}</div>;
 }
