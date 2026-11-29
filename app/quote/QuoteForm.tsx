@@ -2,7 +2,6 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { Choice, HelpBanner } from '@/components/ui';
 import { packages } from '@/lib/data';
 import { submit } from '@/lib/api';
 import { load } from '@/lib/store';
@@ -22,46 +21,66 @@ export default function QuoteForm() {
     await submit('quote', { ...f, questionnaire: load('answers', null) });
     router.push('/thanks/quote/');
   }
+  const Opt = ({ on, multi, label, onClick }: { on: boolean; multi?: boolean; label: string; onClick: () => void }) => (
+    <button type="button" className={'qt-opt' + (on ? ' on' : '')} onClick={onClick} aria-pressed={on}>
+      {multi ? (on ? <img src="/figma/check-on.svg" alt="" width={20} height={20} /> : <span className="q-box" />) : <img src={on ? '/figma/radio-on.svg' : '/figma/radio-off.svg'} alt="" width={20} height={20} />}
+      {label}
+    </button>
+  );
+  const pkgOpts: [string, string][] = [['complete-wedding', 'Complete Wedding'], ['artisan-experience', 'Artisan Experience'], ['function-wise', 'Event / Function Wise'], ['custom', 'Custom'], ['unsure', 'Not sure yet']];
   return (
     <>
-      <section className="section">
-        <div className="wrap stack gap-32">
-          <div className="stack gap-12">
-            {back && <Link className="link" href={`/services/${back.slug}/`}>← Back to package</Link>}
-            <h1 className="h1">Get a Quote</h1>
-            <p className="intro">Takes about 2 minutes. We reply with a clear price, with no hidden costs.</p>
-          </div>
-          <div className="side">
-            <form className="card line stack gap-24" style={{ background: 'var(--white)' }} onSubmit={go} noValidate>
-              <h2 className="h3">Tell us about your wedding</h2>
-              <div className="grid g2" style={{ gap: 16 }}>
-                <label className="field"><span>Your names *</span><input className="input" value={f.names} onChange={set('names')} placeholder="e.g. Vidhi and Darshan" /></label>
-                <label className="field"><span>Phone number *</span><input className="input" value={f.phone} onChange={set('phone')} inputMode="tel" placeholder="+91" /></label>
-                <label className="field"><span>Email *</span><input className="input" value={f.email} onChange={set('email')} type="email" /></label>
-                <label className="field"><span>Wedding date (roughly is fine)</span><input className="input" value={f.date} onChange={set('date')} placeholder="e.g. March 2027" /></label>
-                <label className="field"><span>City or venue</span><input className="input" value={f.place} onChange={set('place')} /></label>
-                <label className="field"><span>Number of guests</span><input className="input" value={f.guests} onChange={set('guests')} placeholder="e.g. About 350" /></label>
-              </div>
-              <fieldset className="stack gap-12" style={{ border: 0, padding: 0, margin: 0 }}><legend className="b1" style={{ fontWeight: 500, marginBottom: 12 }}>Which package are you interested in?</legend>
-                <div className="row gap-12 wrap-row">{[...packages.map((p) => [p.slug, p.short]), ['unsure', 'Not sure yet']].map(([v, l]) => <Choice key={v} on={f.pkg === v} label={l} onClick={() => setF({ ...f, pkg: v })} />)}</div></fieldset>
-              <fieldset className="stack gap-12" style={{ border: 0, padding: 0, margin: 0 }}><legend className="b1" style={{ fontWeight: 500, marginBottom: 12 }}>Which functions should we design?</legend>
-                <div className="row gap-12 wrap-row">{['Haldi', 'Mehendi', 'Sangeet', 'Wedding', 'Reception'].map((v) => <Choice key={v} multi on={f.functions.includes(v)} label={v} onClick={() => toggle(v)} />)}</div></fieldset>
-              <fieldset className="stack gap-12" style={{ border: 0, padding: 0, margin: 0 }}><legend className="b1" style={{ fontWeight: 500, marginBottom: 12 }}>Rough budget</legend>
-                <div className="row gap-12 wrap-row">{['Under ₹2 lakh', '₹2–5 lakh', '₹5–10 lakh', 'Above ₹10 lakh'].map((v) => <Choice key={v} on={f.budget === v} label={v} onClick={() => setF({ ...f, budget: v })} />)}</div></fieldset>
-              <label className="field"><span>Anything else we should know? (optional)</span><textarea className="input" value={f.notes} onChange={set('notes')} placeholder="Your theme, traditions or ideas…" /></label>
-              <fieldset className="stack gap-12" style={{ border: 0, padding: 0, margin: 0 }}><legend className="b1" style={{ fontWeight: 500, marginBottom: 12 }}>How should we contact you?</legend>
-                <div className="row gap-12 wrap-row">{['Phone call', 'WhatsApp', 'Email'].map((v) => <Choice key={v} on={f.contactBy === v} label={v} onClick={() => setF({ ...f, contactBy: v })} />)}</div></fieldset>
-              {err && <p className="error" role="alert">{err}</p>}
-              <button className="btn block" disabled={busy}>{busy ? 'Sending…' : 'Send my quote request'}</button>
-            </form>
-            <div className="stack gap-20">
-              <div className="card stack gap-12"><h2 className="h4">What happens next</h2><ol className="b1" style={{ margin: 0, paddingLeft: 20, display: 'grid', gap: 8 }}><li>We call you within 24 hours</li><li>A free first chat about your ideas</li><li>A clear quote in 3 to 5 days</li></ol><strong className="maroon">No payment or commitment needed.</strong></div>
-              <div className="card line stack gap-8"><h2 className="h5">Took the questionnaire?</h2><p className="b2">Your answers are attached to this request, so you will not need to repeat them.</p></div>
+      <section className="qt">
+        <div className="qt-head">
+          <Link className="qt-back" href={back ? `/services/${back.slug}/` : '/services/'}>← Back to package</Link>
+          <h1 className="h1">Get a Quote</h1>
+          <p className="intro muted">Takes about 2 minutes. We reply with a clear price, with no hidden costs.</p>
+        </div>
+        <div className="qt-body">
+          <form className="qt-form" onSubmit={go} noValidate>
+            <h2 className="h3 maroon">Tell us about your wedding</h2>
+            <div className="qt-grid">
+              <label className="qt-field"><span>Your names</span><input value={f.names} onChange={set('names')} placeholder="e.g. Vidhi and Darshan" /></label>
+              <label className="qt-field"><span>Phone number</span><input value={f.phone} onChange={set('phone')} inputMode="tel" placeholder="+91 98765 43210" /></label>
+              <label className="qt-field"><span>Email</span><input value={f.email} onChange={set('email')} type="email" placeholder="you@example.com" /></label>
+              <label className="qt-field"><span>Wedding date (roughly is fine)</span><input value={f.date} onChange={set('date')} placeholder="e.g. March 2027" /></label>
+              <label className="qt-field"><span>City or venue</span><input value={f.place} onChange={set('place')} placeholder="e.g. Udaipur, Rajasthan" /></label>
+              <label className="qt-field"><span>Number of guests</span><input value={f.guests} onChange={set('guests')} placeholder="e.g. About 350" /></label>
             </div>
-          </div>
+            <div className="qt-group"><span className="qt-label">Which package are you interested in?</span>
+              <div className="qt-opts">{pkgOpts.map(([v, l]) => <Opt key={v} on={f.pkg === v} label={l} onClick={() => setF({ ...f, pkg: v })} />)}</div></div>
+            <div className="qt-group"><span className="qt-label">Which functions should we design?</span>
+              <div className="qt-opts">{['Haldi', 'Mehendi', 'Sangeet', 'Wedding', 'Reception'].map((v) => <Opt key={v} multi on={f.functions.includes(v)} label={v} onClick={() => toggle(v)} />)}</div></div>
+            <div className="qt-group"><span className="qt-label">Rough budget</span>
+              <div className="qt-opts">{['Under ₹2 lakh', '₹2–5 lakh', '₹5–10 lakh', 'Above ₹10 lakh'].map((v) => <Opt key={v} on={f.budget === v} label={v} onClick={() => setF({ ...f, budget: v })} />)}</div></div>
+            <label className="qt-field"><span>Anything else we should know? (optional)</span><textarea value={f.notes} onChange={set('notes')} placeholder="Your theme, traditions or ideas…" /></label>
+            <div className="qt-group"><span className="qt-label">How should we contact you?</span>
+              <div className="qt-opts">{['Phone call', 'WhatsApp', 'Email'].map((v) => <Opt key={v} on={f.contactBy === v} label={v} onClick={() => setF({ ...f, contactBy: v })} />)}</div></div>
+            {err && <p className="error" role="alert">{err}</p>}
+            <button className="btn qt-send" disabled={busy}>{busy ? 'Sending…' : 'Send my quote request'}</button>
+          </form>
+          <aside className="qt-side">
+            <div className="qt-next">
+              <h2 className="qt-next-t">What happens next</h2>
+              <p>1.&nbsp;&nbsp;We call you within 24 hours</p>
+              <p>2.&nbsp;&nbsp;A free first chat about your ideas</p>
+              <p>3.&nbsp;&nbsp;A clear quote in 3 to 5 days</p>
+              <strong>No payment or commitment needed.</strong>
+            </div>
+            <div className="qt-took">
+              <h2 className="h5">Took the questionnaire?</h2>
+              <p>Your answers are attached to this request, so you will not need to repeat them.</p>
+            </div>
+          </aside>
         </div>
       </section>
-      <section className="section tight"><HelpBanner title="Prefer to talk?" text="Call us every day from 9 AM to 6 PM." cta="Call us" /></section>
+      <section className="qt-talk-wrap">
+        <div className="qt-talk">
+          <h2>Prefer to talk?</h2>
+          <p>Call us on +91 08784 65378, every day from 9 AM to 6 PM.</p>
+          <a className="btn gold" href="tel:+910878465378"><img src="/figma/phone-maroon.svg" alt="" width={24} height={24} />Call us</a>
+        </div>
+      </section>
     </>
   );
 }
