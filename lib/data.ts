@@ -147,13 +147,13 @@ export const artForms = [
 export type Wedding = { slug: string; title: string; couple: string; location: string; artForms: string; text: string; image: string; };
 export const weddings: Wedding[] = [
   { slug: 'echoes-of-rajasthani-heritage', title: 'Echoes of Rajasthani Heritage', couple: 'Vidhi & Darshan', location: 'Udaipur, Rajasthan', artForms: 'Zardosi & Meenakari Craft', image: 'wedding-udaipur',
-    text: 'A three-day destination wedding rooted in Rajasthani craft traditions. Designed around regal tones, intricate metal detailing and layered textile artistry, this celebration brought heritage craftsmanship into a contemporary luxury setting.' },
+    text: 'A three-day destination wedding rooted in Rajasthani craft traditions. Designed around regal tones, intricate metal detailing, and layered textile artistry, this celebration brought heritage craftsmanship into a contemporary luxury setting.' },
   { slug: 'woven-in-ritual-and-simplicity', title: 'Woven in Ritual & Simplicity', couple: 'Samya & Arjun', location: 'Ahmedabad, Gujarat', artForms: 'Textile Craft, Warli Interpretation', image: 'wedding-ahmedabad',
     text: 'An intimate Ahmedabad wedding centred around family and meaningful rituals. Soft textile detailing and subtle folk art elements created warmth. Every space reflected simplicity with thoughtful craftsmanship.' },
   { slug: 'tradition-in-a-contemporary-frame', title: 'Tradition in a Contemporary Frame', couple: 'Megha & Kunal', location: 'Bengaluru, Karnataka', artForms: 'Modular Metal Craft, Contemporary Textile Integration', image: 'wedding-bengaluru',
-    text: 'A Bengaluru celebration blending clean modern structures with heritage art forms. Modular craft installations added texture without overwhelming the space.' },
+    text: 'A Bengaluru celebration blending clean modern structures with heritage art forms. Modular craft installations added texture without overwhelming the space. A balanced expression of tradition within a contemporary setting.' },
   { slug: 'threads-of-gold-and-earth', title: 'Threads of Gold & Earth', couple: 'Rhea & Dev', location: 'Jaipur, Rajasthan', artForms: 'Zardosi, White Metal Craft', image: 'wedding-jaipur',
-    text: 'A Jaipur celebration inspired by warm earthy tones and intricate gold detailing. Zardosi embroidery and handcrafted metal accents defined the ceremony space.' },
+    text: 'A Jaipur celebration inspired by warm earthy tones and intricate gold detailing. Zardosi embroidery and handcrafted metal accents defined the ceremony space. A vibrant yet balanced wedding that honoured tradition with refined execution.' },
 ];
 
 export type Blog = { slug: string; title: string; excerpt: string; category: string; image: string; body?: { h?: string; p?: string; quote?: string }[] };

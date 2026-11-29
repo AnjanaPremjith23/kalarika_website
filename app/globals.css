@@ -435,3 +435,14 @@ textarea.input { padding: 14px 18px; min-height: 120px; resize: vertical; }
 .w-body { flex: 1; max-width: 698px; display: flex; flex-direction: column; gap: 40px; align-items: flex-start; }
 @media (max-width: 900px) { .w-story { flex-direction: column; padding: 20px; gap: 24px; } .w-img { flex: none; width: 100%; } }
 .wrap .home-contact { max-width: none; margin: 0; width: 100%; padding: 48px 120px 48px 0; justify-content: space-between; gap: 48px; } @media (max-width: 1180px) { .wrap .home-contact { padding: 24px 0; } }
+
+/* ---------- Wedding story ---------- */
+.w-collage.flat > div { border-radius: 0; }
+.b.med, b.med { font-weight: 500; }
+.ws-quote { background: var(--p2-l30); border-radius: 8px; padding: 46px 58px; display: flex; gap: 36px; align-items: center; }
+.ws-quote > img { width: 353px; height: 267px; object-fit: cover; border-radius: 8px; flex: none; }
+.ws-quote .quote-text { color: #000; margin: 0; }
+.maroon-card.w-card { min-height: 0; } .maroon-card.w-card .b1 { color: #f8d3a8; }
+.ws-icard { background: var(--p2-l30); border-radius: 8px; padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+.ws-icard .b1 { color: #1f1f1f; }
+@media (max-width: 900px) { .ws-quote { flex-direction: column; padding: 24px; } .ws-quote > img { width: 100%; height: auto; aspect-ratio: 353/267; } }
