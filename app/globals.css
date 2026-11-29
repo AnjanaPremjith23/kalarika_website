@@ -707,3 +707,29 @@ textarea.input { padding: 14px 18px; min-height: 120px; resize: vertical; }
 .lg-card .btn { padding: 16px; }
 .lg-alt { font: 400 15px/24px var(--f-body); letter-spacing: .045px; color: var(--p1); }
 @media (max-width: 900px) { .lg { padding: 40px 16px 64px; } .lg-choices { flex-direction: column; } .lg-card { padding: 24px; } .lg-title { font-size: 26px; line-height: 34px; } }
+
+/* Enroll as artisan (Figma 4197:64011) */
+.ja-hero::after { display: none; }
+.ja-hero::before { background: rgba(0,0,0,.5); z-index: 1; }
+.ja-hero .tagline { max-width: 690px; } .ja-hero .btn { align-self: flex-start; }
+.ja { max-width: 1200px; margin: 0 auto; }
+.ja-sec { padding: 40px 0; display: flex; flex-direction: column; gap: 48px; }
+.ja-sec > .h2 { color: var(--ink); }
+.ja-row { display: grid; gap: 21px; }
+.ja-row.three { grid-template-columns: repeat(3, 1fr); } .ja-row.four { grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.ja-card { background: #fdf4e9; border-radius: 8px; padding: 24px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+.ja-card.tall { gap: 20px; min-height: 258px; }
+.ja-card .h4 { color: var(--p1); } .ja-card .b1 { color: #1f1f1f; } .ja-card .b1 p { margin: 0; }
+.ja-icon { position: relative; display: block; width: 44px; height: 44px; flex: none; }
+.ja-icon img { position: absolute; display: block; }
+.ja-matters { background: var(--p1); border-radius: 8px; padding: 48px; display: flex; flex-direction: column; gap: 48px; text-align: center; color: var(--p2); }
+.ja-matters h2 { font: 400 32px/40px var(--f-head); margin: 0; }
+.ja-matters p { margin: 0; font: 400 16px/24px var(--f-body); letter-spacing: .048px; }
+.ja-steps { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.ja-step { background: var(--p1); border-radius: 8px; padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+.ja-num { font: 400 40px/48px var(--f-head); letter-spacing: -.2px; color: var(--p2); }
+.ja-step .h4 { color: var(--p2); } .ja-step .b1 { color: #c3a779; margin: 0; }
+.ja-step ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.ja-step li { display: flex; align-items: center; gap: 12px; font: 400 14px/22px var(--f-body); letter-spacing: .056px; color: #c3a779; }
+@media (max-width: 1240px) { .ja { padding: 0 16px; } }
+@media (max-width: 900px) { .ja-row.three, .ja-row.four, .ja-steps { grid-template-columns: 1fr; } .ja-matters { padding: 32px 20px; gap: 24px; } }

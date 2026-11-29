@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="independent artisan">
+<circle id="Ellipse 1" cx="22" cy="22" r="22" fill="#6B0204"/>
+<g id="artisan">
+<mask id="stroke0_0_24" fill="white">
+<path d="M31.1282 27.2183C31.1282 29.9611 27.0416 32.1846 22.0006 32.1846C16.9596 32.1846 12.873 29.9611 12.873 27.2183C12.873 24.4754 16.9596 22.252 22.0006 22.252C27.0416 22.252 31.1282 24.4754 31.1282 27.2183Z"/>
+</mask>
+<ellipse id="Ellipse 112" cx="22.0006" cy="27.2183" rx="9.12756" ry="4.96631" stroke-width="2" stroke="#F6C892" mask="url(#stroke0_0_24)"/>
+<path id="Vector" d="M22.0003 20.0377C24.2711 20.0377 26.112 18.1969 26.112 15.9261C26.112 13.6553 24.2711 11.8145 22.0003 11.8145C19.7295 11.8145 17.8887 13.6553 17.8887 15.9261C17.8887 18.1969 19.7295 20.0377 22.0003 20.0377Z" fill="#F6C892"/>
+</g>
+</g>
+</svg>
