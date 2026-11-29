@@ -186,10 +186,22 @@ export const blogs: Blog[] = [
   { slug: 'heritage-in-every-detail', title: 'Heritage in Every Detail', category: 'Weddings by Kalārika', image: 'blog-heritage', excerpt: 'From installations to rituals, every element is thoughtfully curated. A wedding that reflects tradition, artistry, and soul.' },
 ];
 
-export const jobs = [
-  { slug: 'junior-design-associate', title: 'Junior Design Associate', meta: 'Gujarat, India • Full-time • On-site', text: 'Work with our design team on concepts, moodboards and craft integrations, and support installations on site.' },
-  { slug: 'artisan-relations-coordinator', title: 'Artisan Relations Coordinator', meta: 'Gujarat, India • Full-time • Travel', text: 'Be the main contact for our artisan collective: onboarding, timelines, payments and support in their language.' },
-  { slug: 'wedding-project-manager', title: 'Wedding Project Manager', meta: 'Ahmedabad, India • Full-time • Hybrid', text: 'Plan and run weddings end to end, from first call to final setup, keeping couples updated at every stage.' },
+export type Job = { slug: string; title: string; meta: string; text: string; overview?: string; salary?: string; qualifications?: string[]; responsibilities?: string[]; skills?: string; coreSkills?: string };
+export const jobs: Job[] = [
+  { slug: 'junior-design-associate', title: 'Junior Design Associate', meta: 'Gujarat, India   •   Full-time   •   On-site',
+    text: 'Support the design team in research, concept development, mood boards, and on-site execution. This role is ideal for someone eager to gain hands-on experience in wedding design, material exploration, and artisan collaboration.',
+    overview: 'As a Junior Design Associate at Kalārika, you will be involved in the complete design journey—from research and concept development to on-site installation. This role is ideal for individuals eager to work hands-on with materials, collaborate with artisan communities, and contribute to meaningful wedding experiences.',
+    salary: 'Salary : ₹3.2 – ₹4.5 LPA (based on experience, portfolio strength, and selection performance)',
+    qualifications: ['Bachelor’s degree in Architecture, Interior Design, or related field', '0–2 years of relevant experience (internships accepted)', 'Strong interest in craft, culture, and spatial design', 'Willingness to work on-site during wedding events', 'Basic proficiency in design tools such as AutoCAD, SketchUp etc.', 'Ability to create clear visual presentations and mood boards', 'Strong organisational skills with attention to timelines and details'],
+    responsibilities: ['Assist in concept development and mood board preparation', 'Coordinate with artisan partners during sampling and production', 'Support material sourcing and design detailing', 'Participate in on-site setup and installation', 'Document project processes and design outputs', 'Assist in preparing design presentations and client review materials', 'Support coordination with vendors and venue teams during execution'],
+    skills: 'A strong understanding of design fundamentals combined with the ability to translate ideas into practical, executable outcomes. The role requires balancing creative thinking with coordination skills to ensure concepts are developed thoughtfully and implemented effectively.',
+    coreSkills: 'Design Research • Spatial Planning • Material Awareness • Visual Presentation • Attention to Detail • Communication • Adaptability' },
+  { slug: 'project-execution-coordinator', title: 'Project & Execution Coordinator', meta: 'Gujarat, India   •   Full-time   •   Hybrid',
+    text: 'Coordinate between designers, artisan partners, vendors, and venues to ensure smooth project execution. This role focuses on timelines, logistics, and on-ground supervision during wedding setups.' },
+  { slug: 'content-media-associate', title: 'Content & Media Associate', meta: 'Gujarat, India   •   Part-Time   •   Hybrid',
+    text: 'Manage visual documentation, social media content, and storytelling around projects and artisan journeys. This role supports brand communication across digital platforms.' },
+  { slug: 'craft-research-intern', title: 'Craft Research Intern', meta: 'Internship   •   Remote',
+    text: 'Manage visual documentation, social media content, and storytelling around projects and artisan journeys. This role supports brand communication across digital platforms.' },
 ];
 
 export const testimonials = [
