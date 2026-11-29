@@ -1,8 +1,7 @@
 'use client';
 import Link from 'next/link';
-import Pic from '@/components/Pic';
 import Shell, { usePayments } from './Shell';
-import { couple, currentStage, moodboard, rupees, stages, updates } from '@/lib/demo';
+import { couple, currentStage, rupees, stages, updates } from '@/lib/demo';
 
 export default function Overview() {
   const { paidSum, total, next } = usePayments();
@@ -23,8 +22,8 @@ export default function Overview() {
       <div className="grid g2">
         {next ? (
           <div className="card strong stack gap-16">
-            <div className="row gap-12"><span className="label">Your next step</span><span className="chip due">Due {next.due}</span></div>
-            <h2 className="h4 ink">Pay the {next.title.toLowerCase()}</h2>
+            <div className="row gap-12"><span className="label">Your next step</span><span className="chip due">Due {next.due.replace(/(\d+ )(\w{3})\w*/, '$1$2')}</span></div>
+            <h2 className="h4 ink">Pay the next instalment</h2>
             <span className="h1">{rupees(next.amount)}</span>
             <div className="bar"><i style={{ width: `${(paidSum / total) * 100}%` }} /></div>
             <span className="b1 muted">{rupees(paidSum)} of {rupees(total)} paid so far</span>
@@ -48,7 +47,7 @@ export default function Overview() {
       </div>
       <div className="stack gap-20">
         <div className="row between wrap-row gap-16"><div className="stack gap-8"><h2 className="h3 ink">Your visual direction</h2><p className="b1 muted">Traditional craft, immersive installations and meaningful storytelling.</p></div><Link className="btn out" href="/dashboard/moodboard/">Open moodboard</Link></div>
-        <div className="grid g4">{moodboard.slice(0, 4).map((m) => <Pic key={m} name={m} alt="Moodboard image" ratio="4/3" />)}</div>
+        <div className="grid g4">{['mb-1', 'mb-4', 'mb-7', 'mb-2'].map((m) => <div key={m} className="mb-thumb crop"><img src={`/figma/${m}.jpg`} alt="Moodboard image" loading="lazy" /></div>)}</div>
       </div>
     </Shell>
   );

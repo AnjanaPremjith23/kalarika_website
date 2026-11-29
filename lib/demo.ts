@@ -8,8 +8,8 @@ export const couple = {
 export const stages = [
   { title: 'Consultation and vision setting', desc: 'We understood your story, culture and hopes for the celebration.', when: 'Done in December' },
   { title: 'Concept development', desc: 'Your design idea was shaped, blending traditional craft with modern space design.', when: 'Done in January' },
-  { title: 'Artisan collaboration', desc: 'We are choosing skilled artisans and matching their crafts to your design.', you: 'Nothing needed from you right now.', when: 'In progress' },
-  { title: 'Sampling and prototyping', desc: 'Samples of key pieces are made and checked.', you: 'You review and approve the samples.', when: 'Coming up' },
+  { title: 'Artisan collaboration', desc: 'We are matching skilled artisans to your design.', you: 'Nothing is needed from you right now.', when: 'In progress' },
+  { title: 'Sampling and prototyping', desc: 'Samples of key pieces are made and checked.', you: 'You will see and approve samples before anything is made.', when: 'Coming up' },
   { title: 'Production and fabrication', desc: 'Approved pieces are made in full by the artisans.', when: 'Coming up' },
   { title: 'On-site installation', desc: 'Our team sets everything up at the venue.', you: 'You do a final walkthrough with us.', when: 'Coming up' },
 ];
@@ -30,7 +30,12 @@ export const updates = [
   { when: '3 days ago', from: 'Kalārika Finance Team', text: 'Your second payment of ₹1,80,000 is due on 15 February.', cta: 'Make payment', href: '/dashboard/pay/' },
 ];
 
-export const moodboard = ['mood-1', 'mood-2', 'mood-3', 'mood-4', 'mood-5', 'mood-6', 'mood-7', 'mood-8', 'mood-9'];
+// Moodboard images from Figma, in board order (three columns); h is the tile height, crop is [h, l, t, w] in percent
+export const moodboard: { img: string; h: number; crop?: [number, number, number, number] }[][] = [
+  [{ img: 'mb-1', h: 260, crop: [108.77, -4.17, 0, 108.33] }, { img: 'mb-2', h: 340 }, { img: 'mb-3', h: 300 }],
+  [{ img: 'mb-4', h: 340, crop: [121.94, 0, -15.96, 100] }, { img: 'mb-5', h: 300, crop: [218.44, -0.03, -114.88, 100.03] }, { img: 'mb-6', h: 260, crop: [104.25, 0, 0, 100] }],
+  [{ img: 'mb-7', h: 300 }, { img: 'mb-8', h: 260 }, { img: 'mb-9', h: 340, crop: [124.65, 0, -11.87, 100] }],
+];
 
 // Artisan side
 export const artisan = { name: 'Neeraj Jain', phone: '+91 96582 45876', coordinator: 'Riya Shah', coordinatorLangs: 'Hindi, Gujarati and English', bank: 'Bank of Baroda ••• 4521' };

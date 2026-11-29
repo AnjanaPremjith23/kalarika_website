@@ -733,3 +733,12 @@ textarea.input { padding: 14px 18px; min-height: 120px; resize: vertical; }
 .ja-step li { display: flex; align-items: center; gap: 12px; font: 400 14px/22px var(--f-body); letter-spacing: .056px; color: #c3a779; }
 @media (max-width: 1240px) { .ja { padding: 0 16px; } }
 @media (max-width: 900px) { .ja-row.three, .ja-row.four, .ja-steps { grid-template-columns: 1fr; } .ja-matters { padding: 32px 20px; gap: 24px; } }
+
+/* Customer moodboard (Figma 4221:5461) */
+.mb-board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.mb-col { display: flex; flex-direction: column; gap: 24px; }
+.mb-tile { border-radius: 16px; }
+.mb-tile:not([style*="aspect"]) > img { width: 100%; height: 100%; object-fit: cover; }
+.mb-tile.crop > img[style*="position"] { object-fit: initial; }
+.mb-thumb { height: 220px; border-radius: 16px; } .mb-thumb > img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 900px) { .mb-board { grid-template-columns: 1fr; } }
