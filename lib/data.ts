@@ -22,19 +22,19 @@ export type Package = {
 
 const extras = [
   { title: 'Special Bride & Groom Entries', text: 'Memorable entry concepts tailored to your style.', image: 'extra-entries' },
-  { title: 'Handcrafted Artisan Elements', text: 'Custom-crafted décor pieces designed to reflect your theme.', image: 'extra-artisan' },
-  { title: 'Personalised Signage', text: 'Custom name boards and directional décor for every function.', image: 'extra-signage' },
+  { title: 'Handcrafted Artisan Elements', text: 'Custom-crafted decor pieces designed to reflect your theme.', image: 'extra-artisan' },
+  { title: 'Personalised Signage', text: 'Custom name boards and directional decor details for every function.', image: 'extra-signage' },
   { title: 'Return Gift Styling', text: 'Elegantly presented gifts styled to leave a lasting impression.', image: 'extra-gifts' },
-  { title: 'Personalised Invitation Sets', text: 'Invitation designs aligned with your wedding aesthetic.', image: 'extra-invites' },
+  { title: 'Personalised Invitation Sets', text: 'Coordinated invitation designs aligned with your wedding aesthetic.', image: 'extra-invites' },
   { title: 'Guest Welcome Kits', text: 'Thoughtfully curated welcome hampers for your guests.', image: 'extra-welcome' },
 ];
 export const packageExtras = extras;
 
 const functionsIncluded = [
-  { title: 'Haldi', image: 'pkg-haldi', items: ['Floral backdrop styled to your colour palette', 'Themed seating for family and guests', 'Decorative props and traditional accents'] },
-  { title: 'Mehendi', image: 'pkg-mehendi', items: ['Theme-based décor concept', 'Stage backdrop for performances and photos', 'Guest seating with coordinated fabrics'] },
-  { title: 'Sangeet', image: 'pkg-sangeet', items: ['Statement stage backdrop', 'Ambient lighting concept', 'Decorated dance floor and lounge area'] },
-  { title: 'Wedding', image: 'pkg-wedding', items: ['Custom mandap suited to the venue', 'Floral detailing and draping', 'Aisle décor for a graceful bridal entry'] },
+  { title: 'Haldi', image: 'pkg-haldi', items: ['Floral backdrop styled to match your chosen color palette', 'Themed seating arrangements for family and guests', 'Decorative props and traditional accent elements', 'Entrance decor styled to create a warm welcome', 'Custom signage reflecting the event theme', 'Coordinated styling details for a cohesive look'] },
+  { title: 'Mehendi', image: 'pkg-mehendi', items: ['Theme-based decor concept tailored to your preference', 'Stage backdrop designed for performances and photos', 'Guest seating styled with coordinated fabrics and florals', 'Dedicated photo booth or Instagram-worthy corner', 'Table decor with matching centerpieces and accents', 'Floral and draped elements enhancing overall ambience'] },
+  { title: 'Sangeet', image: 'pkg-sangeet', items: ['Statement stage backdrop with structured design elements', 'Ambient lighting concept to elevate the mood', 'Decorated dance floor area for performances', 'Lounge seating styled for comfort and elegance', 'Grand entrance decor for impactful guest arrival', 'Ceiling or overhead décor to enhance scale'] },
+  { title: 'Wedding', image: 'pkg-wedding', items: ['Custom mandap structure suited to the venue', 'Floral detailing and draping aligned with theme', 'Aisle decor for a graceful bridal entry', 'Ritual area styling and ceremonial accents', 'Bride and groom seating design', 'Entrance installations and focal decor elements'] },
 ];
 
 export const packages: Package[] = [
@@ -49,10 +49,10 @@ export const packages: Package[] = [
       { title: 'Built for 300–500 Guests', items: ['Suits halls, lawns and resorts', 'Décor across multiple event spaces', 'One look across all functions', 'Larger events quoted separately'] },
       { title: 'What Each Event Includes', items: ['Haldi: floral backdrop and seating', 'Mehendi: stage and styled seating', 'Sangeet: stage, lighting, dance floor', 'Wedding: mandap and ceremony décor'] },
     ],
-    intro: 'From Haldi to the wedding ceremony, every function is styled with cohesive design, elegance and intentional detail.',
+    intro: 'From Haldi to the wedding ceremony, every function is styled with cohesive design, elegance, and intentional detail. Each celebration flows seamlessly while maintaining its own distinct character.',
     included: functionsIncluded,
     budget: 'Starting from ₹4,50,000',
-    budgetNote: 'Pricing varies based on guest count, venue scale, florals and custom elements. We ensure transparent quotations with no hidden costs.',
+    budgetNote: 'Pricing varies based on guest count, venue scale, florals, and custom elements. We ensure transparent quotations with no hidden costs.',
   },
   {
     slug: 'artisan-experience', name: 'Artisan Experience Package', short: 'Artisan Experience', image: 'pkg-artisan',
