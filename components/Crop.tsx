@@ -1,5 +1,5 @@
 /** An image cropped exactly as in Figma: a fixed-ratio box with the photo offset inside it (percentages from Figma). */
-export default function Crop({ src, alt = '', ratio, h, l, t, w, className, style }: { src: string; alt?: string; ratio: string; h?: number; l?: number; t?: number; w?: number; className?: string; style?: React.CSSProperties }) {
+export default function Crop({ src, alt = '', ratio, h, l, t, w, className, style }: { src: string; alt?: string; ratio?: string; h?: number; l?: number; t?: number; w?: number; className?: string; style?: React.CSSProperties }) {
   const custom = h !== undefined;
   return (
     <div className={'crop' + (className ? ' ' + className : '')} style={{ aspectRatio: ratio, ...style }}>
