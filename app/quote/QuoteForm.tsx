@@ -1,5 +1,6 @@
 'use client';
 import Link from 'next/link';
+import CallBanner from '@/components/CallBanner';
 import { useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { packages } from '@/lib/data';
@@ -74,13 +75,7 @@ export default function QuoteForm() {
           </aside>
         </div>
       </section>
-      <section className="qt-talk-wrap">
-        <div className="qt-talk">
-          <h2>Prefer to talk?</h2>
-          <p>Call us on +91 08784 65378, every day from 9 AM to 6 PM.</p>
-          <a className="btn gold" href="tel:+910878465378"><img src="/figma/phone-maroon.svg" alt="" width={24} height={24} />Call us</a>
-        </div>
-      </section>
+      <CallBanner title="Prefer to talk?" text="Call us on +91 08784 65378, every day from 9 AM to 6 PM." />
     </>
   );
 }
