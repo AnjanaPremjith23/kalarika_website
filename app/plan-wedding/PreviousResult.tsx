@@ -2,19 +2,23 @@
 import Link from 'next/link';
 import { useStored } from '@/lib/store';
 import { Answers, computeDirection } from '@/lib/questionnaire';
+
+/** "Your Previous Results": shows the saved design direction as a maroon card, as in Figma. */
 export default function PreviousResult() {
   const [answers, , ready] = useStored<Answers | null>('answers', null);
   const done = ready && answers && Object.keys(answers).length >= 8;
+  if (!done) return <p className="b1" style={{ color: 'var(--muted)' }}>No saved results yet. Take the questionnaire and your design direction will appear here.</p>;
+  const d = computeDirection(answers!);
   return (
-    <div className="card line stack gap-12" style={{ background: 'var(--white)' }}>
-      <h2 className="h4">Your previous results</h2>
-      {done ? (
-        <>
-          <p className="b1 muted">You have a saved design direction:</p>
-          <strong className="h5 maroon">{computeDirection(answers!).name}</strong>
-          <Link href="/plan-wedding/result/" className="btn out sm" style={{ width: 'fit-content' }}>See my result</Link>
-        </>
-      ) : <p className="b1 muted">Pick up where you left off. Results you save appear here.</p>}
+    <div className="pw-results">
+      <Link href="/plan-wedding/result/" className="pw-res">
+        <div className="stack gap-16">
+          <div className="pw-res-img"><img src="/figma/pw-res1.jpg" alt="" /></div>
+          <h3 className="h4">{d.name}</h3>
+          <p className="b1">{d.summary}</p>
+        </div>
+        <span className="pw-res-link">View Result →</span>
+      </Link>
     </div>
   );
 }
