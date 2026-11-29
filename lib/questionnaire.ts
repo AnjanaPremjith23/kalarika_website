@@ -103,10 +103,10 @@ export type Direction = {
 
 const directions: Record<string, Direction> = {
   regal: { name: 'Regal Meenakari Radiance', image: 'result-regal', packageSlug: 'complete-wedding', palette: ['#6b0204', '#842c2e', '#f6c892', '#b49157'],
-    summary: 'A grand, craft-led celebration defined by rich jewel tones, intricate Zardosi detailing and statement white metal accents.',
-    visual: 'Your wedding leans toward layered textures, detailed craftsmanship and bold cultural accents. The palette and materials support a regal atmosphere while keeping a refined balance.',
-    primary: { title: 'Zardosi Embroidery Installations', text: 'Embroidered canopies, stage panels and drapes in metal thread on rich fabric.' },
-    supporting: { title: 'White Metal & Meenakari Accents', text: 'Decorative stage elements, table installations and entrance features.' },
+    summary: 'A grand, craft-led celebration defined by rich jewel tones, intricate Zardosi detailing, and statement white metal accents. Designed to create visual depth, cultural richness, and a lasting impression.',
+    visual: 'Your wedding aesthetic leans toward layered textures, detailed craftsmanship, and bold cultural accents. The colour palette and material selections support a regal atmosphere while maintaining refined balance.',
+    primary: { title: 'Zardosi Embroidery Installations', text: 'Design direction featuring Zardosi detailing, white metal accents, and Warli-inspired installations' },
+    supporting: { title: 'White Metal & Meenakari Accents', text: 'Decorative stage elements, table installations, and entrance features.' },
     installation: 'A Meenakari-inspired metal arch at the entrance, lit to glow at dusk, framing every guest’s arrival.' },
   folk: { name: 'Earthbound Folk Warmth', image: 'result-folk', packageSlug: 'artisan-experience', palette: ['#e1d3bc', '#b49157', '#fdf4e9', '#4b5243'],
     summary: 'A warm, intimate celebration told through hand-painted Warli stories, natural textures and soft earthy tones.',
