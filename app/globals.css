@@ -357,3 +357,14 @@ textarea.input { padding: 14px 18px; min-height: 120px; resize: vertical; }
 .maroon-card .h4 { color: var(--p2); } .maroon-card .b1 { color: var(--p2-l20); }
 .maroon-card.story { min-height: 494px; justify-content: space-between; } .t-more.gold { color: var(--p2); text-align: right; }
 @media (max-width: 900px) { .ac-cards { grid-template-columns: 1fr; } .ac-why, .maroon-card.story { min-height: 0; } .hands-art { align-self: center; } .ac-collage { aspect-ratio: auto; height: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .ac-collage > div { position: relative; inset: auto !important; width: auto !important; height: auto !important; aspect-ratio: 1; } .ac-collage > div > img { position: absolute !important; } }
+
+/* ---------- Social Impact ---------- */
+.ab-hero.plain::before { display: none; } .ab-hero.plain::after { background: rgba(0,0,0,.5); }
+.caption { font-family: var(--f-serif); font-size: 16px; line-height: 24px; letter-spacing: .2px; color: var(--p1-m10, #842c2e); }
+.si-row { max-width: 1440px; margin: 0 auto; padding: 40px 120px; display: flex; gap: 24px; align-items: flex-end; }
+.si-row.flip { flex-direction: row-reverse; }
+.si-text { flex: 0 1 583px; display: flex; flex-direction: column; gap: 48px; }
+.si-img { flex: 0 1 592px; }
+.si-blog { background: var(--p2-l30); border-radius: 8px; padding: 48px; display: flex; gap: 32px; align-items: flex-start; max-width: 1177px; }
+.si-blog-img { flex: 0 0 482px; }
+@media (max-width: 900px) { .si-row, .si-row.flip { flex-direction: column; align-items: stretch; padding: 32px 16px; } .si-text, .si-img { flex: none; } .si-blog { flex-direction: column; padding: 24px; } .si-blog-img { flex: none; width: 100%; } }
