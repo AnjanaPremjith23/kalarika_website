@@ -116,13 +116,13 @@ textarea.input { padding: 14px 18px; min-height: 120px; resize: vertical; }
 
 /* Header (Figma: Navigation bar, 120px tall) */
 .nav { position: sticky; top: 0; z-index: 50; background: var(--p1); color: var(--p2); }
-.nav .bar-in { height: 120px; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px; max-width: 1440px; margin: 0 auto; }
+.nav .bar-in { height: 88px; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px; max-width: 1440px; margin: 0 auto; }
 .logo { position: relative; display: block; width: 226px; height: 56px; flex: none; }
 .logo .lm { position: absolute; left: 0; top: 0; width: 55px; height: 55px; }
 .logo .lw { position: absolute; left: 64.7px; top: 0; width: 161.7px; height: 33px; }
 .logo .lt { position: absolute; left: 64.3px; top: 37.9px; font-family: var(--f-serif); font-size: 13.8px; line-height: 1.28; color: var(--p2); white-space: nowrap; }
 .menu { display: flex; align-items: center; gap: 24px; font-size: 18px; line-height: 24px; letter-spacing: 0.072px; font-weight: 500; }
-.menu > div, .menu > a { position: relative; padding: 48px 8px; }
+.menu > div, .menu > a { position: relative; padding: 32px 8px; }
 .menu a:hover, .menu button:hover { color: var(--p2-l20); }
 .menu button { background: none; border: 0; color: inherit; font: inherit; padding: 0; display: flex; align-items: center; gap: 8px; }
 .menu button img { width: 24px; height: 24px; transform: rotate(90deg); }
