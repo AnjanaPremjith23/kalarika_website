@@ -1,34 +1,78 @@
 'use client';
 import Link from 'next/link';
-import Shell, { useOrders } from '../Shell';
-import { HelpBanner } from '@/components/ui';
-import { artisan, rupees } from '@/lib/demo';
+import { useState } from 'react';
+import Shell, { ArtisanHead, ArtisanHelp, useOrders } from '../Shell';
+import { artisan, Order, rupees } from '@/lib/demo';
 
-const label = { making: 'Making now', new: 'New order', done: 'Delivered' } as const;
-const chip = { making: 'now', new: 'due', done: 'done' } as const;
+const status = {
+  new: ['reply', 'Needs your reply'],
+  making: ['making', 'Making now'],
+  done: ['done', 'Delivered and paid'],
+} as const;
+const short = (d: string) => d.replace(/(\d+ )(\w{3})\w*( \d{4})?/, '$1$2');
 
 export default function ArtisanHome() {
-  const { list } = useOrders();
-  const groups: [string, typeof list][] = [['New orders', list.filter((o) => o.status === 'new')], ['Making now', list.filter((o) => o.status === 'making')], ['Delivered', list.filter((o) => o.status === 'done')]];
+  const { list, accept, decline } = useOrders();
+  const [tab, setTab] = useState<'all' | Order['status']>('all');
+  const next = list.find((o) => o.status === 'making');
+  const req = list.find((o) => o.status === 'new');
+  const toCome = next ? next.total - next.paid : 0;
+  const count = (s: Order['status']) => list.filter((o) => o.status === s).length;
+  const tabs: [typeof tab, string][] = [['all', `All (${list.length})`], ['making', `Making now (${count('making')})`], ['new', `New (${count('new')})`], ['done', `Finished (${count('done')})`]];
+  const shown = tab === 'all' ? list : list.filter((o) => o.status === tab);
+  const first = artisan.coordinator.split(' ')[0];
   return (
     <Shell>
-      {groups.filter(([, g]) => g.length).map(([title, g]) => (
-        <div key={title} className="stack gap-16">
-          <h2 className="h3 ink">{title} ({g.length})</h2>
-          <div className="grid g2">
-            {g.map((o) => (
-              <Link key={o.id} href={`/artisan/orders/${o.id}/`} className={'card stack gap-12' + (o.status === 'new' ? ' strong' : ' line')} style={{ background: o.status === 'new' ? 'var(--p2-l20)' : 'var(--white)', color: 'inherit', textDecoration: 'none' }}>
-                <div className="row between gap-12"><strong className="h4">{o.name}</strong><span className={'chip ' + chip[o.status]}>{label[o.status]}</span></div>
-                <span className="meta">{o.code}</span>
-                <span className="b1">{o.items.map((i) => i.what).join(' · ')}</span>
-                <div className="row between gap-12 wrap-row"><span className="b2">{o.deliver}</span>{o.total > 0 && <b>{rupees(o.paid)} of {rupees(o.total)} paid</b>}</div>
-                <span className="link">{o.status === 'new' ? 'See order and accept →' : 'See details →'}</span>
-              </Link>
-            ))}
+      <ArtisanHead title={`Namaste, ${artisan.name.split(' ')[0]}`} sub="Here is what needs your attention today." />
+
+      {next && (
+        <div className="ad-next">
+          <div className="ad-next-t">
+            <span className="ad-kick">YOUR NEXT DELIVERY</span>
+            <h2>{next.name}</h2>
+            <p>{next.items.map((i) => i.what).join(' and ')}</p>
+            <div className="ad-btns"><Link className="btn gold" href={`/artisan/orders/${next.id}/`}>See order details</Link><a className="btn gold-out" href={`tel:${artisan.phone.replace(/\s/g, '')}`}>Call coordinator</a></div>
           </div>
+          <div className="ad-date"><span>Deliver by</span><strong>{short(next.date)}</strong><span>12 days left</span></div>
         </div>
-      ))}
-      <HelpBanner title={`Your coordinator: ${artisan.coordinator}`} text={`Speaks ${artisan.coordinatorLangs}. Call any time about an order.`} cta="Call Riya" />
+      )}
+
+      <div className="ad-row">
+        {req ? (
+          <div className="ad-req">
+            <span className="ad-status reply">Needs your reply</span>
+            <h3>{req.name}</h3>
+            <p>{req.items.map((i) => i.what).join(' and ')}. Wedding date to be confirmed.</p>
+            <h4>Can you take this order?</h4>
+            <div className="ad-btns"><button className="btn" onClick={() => accept(req.id)}>Yes, I can make it</button><button className="btn out" onClick={() => decline(req.id)}>No, not this time</button></div>
+          </div>
+        ) : (
+          <div className="ad-req"><h3>No new requests</h3><p>When a couple needs your craft, the order will appear here for you to accept.</p></div>
+        )}
+        <div className="ad-money">
+          <div className="ad-money-top"><img src="/figma/rupee.png" alt="" width={24} height={24} />Money to receive</div>
+          <span className="ad-big">{rupees(toCome)}</span>
+          <p>{next ? `Paid to your bank after ${next.name} is delivered.` : 'Nothing pending right now.'}</p>
+          <Link className="ad-link" href="/artisan/payments/">See all payments →</Link>
+        </div>
+      </div>
+
+      <div className="ad-orders">
+        <div className="ad-orders-head">
+          <h2>My orders</h2>
+          <div className="ad-tabs">{tabs.map(([k, l]) => <button key={k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>{l}</button>)}</div>
+        </div>
+        {shown.map((o) => (
+          <Link key={o.id} href={`/artisan/orders/${o.id}/`} className="ad-order">
+            <div className="ad-order-name"><strong>{o.name}</strong><span>{o.items.map((i) => i.what).join(', ')}</span></div>
+            <span className="ad-when">{o.deliver}</span>
+            <span className="ad-st"><span className={'ad-status ' + status[o.status][0]}>{status[o.status][1]}</span></span>
+            <span className="ad-open">Open →</span>
+          </Link>
+        ))}
+      </div>
+
+      <ArtisanHelp title="Need help with an order?" text={`Call or message your coordinator, ${first}, in your language.`} />
     </Shell>
   );
 }
