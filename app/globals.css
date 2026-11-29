@@ -446,3 +446,17 @@ textarea.input { padding: 14px 18px; min-height: 120px; resize: vertical; }
 .ws-icard { background: var(--p2-l30); border-radius: 8px; padding: 24px; display: flex; flex-direction: column; gap: 16px; }
 .ws-icard .b1 { color: #1f1f1f; }
 @media (max-width: 900px) { .ws-quote { flex-direction: column; padding: 24px; } .ws-quote > img { width: 100%; height: auto; aspect-ratio: 353/267; } }
+
+/* Blogs */
+.bl-feat { background: #fdf4e9; border-radius: 8px; padding: 28px 48px; display: flex; gap: 42px; align-items: center; }
+.bl-feat-img { flex: 1; height: 320px; border-radius: 8px; overflow: hidden; }
+.bl-feat-img img, .bl-img > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bl-feat-text { width: 589px; display: flex; flex-direction: column; gap: 48px; }
+.bl-feat-text .h4 { color: var(--p1); }
+.bl-feat-p { font-family: 'Lora', serif; font-size: 20px; line-height: 32px; margin: 0; color: var(--ink, #1e1e1e); }
+.bl-more { font-family: 'Lora', serif; font-size: 18px; color: var(--p1); text-decoration: underline; align-self: flex-end; }
+.bl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.bl-card { background: #fbe9d3; border-radius: 8px; padding: 24px; display: flex; flex-direction: column; gap: 16px; color: #842c2e; }
+.bl-card .h4 { color: var(--p1); } .bl-card .b1 { color: #842c2e; margin: 0; }
+.bl-img { height: 234px; border-radius: 8px; overflow: hidden; position: relative; }
+@media (max-width: 900px) { .bl-feat { flex-direction: column; padding: 20px; } .bl-feat-text { width: 100%; gap: 24px; } .bl-grid { grid-template-columns: 1fr; } }

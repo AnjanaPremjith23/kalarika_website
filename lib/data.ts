@@ -160,7 +160,7 @@ export type Blog = { slug: string; title: string; excerpt: string; category: str
 export const blogCategories = ['All', 'Craft Chronicles', 'Artisan Personal Journeys', 'Living Traditions', 'Weddings by Kalārika'];
 export const blogs: Blog[] = [
   { slug: 'rituals-in-art', title: 'Rituals in Art', category: 'Living Traditions', image: 'blog-rituals',
-    excerpt: 'How Indian wedding rituals are told through craft, from embroidered symbols to painted stories.',
+    excerpt: 'Where craftsmanship meets customs and community traditions. Exploring art forms that shape ceremonies and celebrations.',
     body: [
       { p: 'Every Indian wedding is a sequence of rituals, and almost every ritual has a craft attached to it. The turmeric of the Haldi, the patterns of the Mehendi, the sacred fire beneath the mandap: each moment has been shaped for centuries by the hands of artisans.' },
       { h: 'Symbols you can touch' },
@@ -171,17 +171,17 @@ export const blogs: Blog[] = [
       { h: 'Keeping the craft alive' },
       { p: 'When a wedding uses real handcraft, it does more than look beautiful. It gives artisans fair, steady work and keeps skills alive that might otherwise fade. At Kalārika, every couple meets the story of the craft behind their décor, so the meaning travels with the piece long after the celebration ends.' },
     ] },
-  { slug: 'threads-that-tell-stories', title: 'Threads That Tell Stories', category: 'Craft Chronicles', image: 'blog-threads', excerpt: 'Centuries-old crafts that carry stories in every motif and material. Exploring their origins, symbolism and evolving design language.' },
+  { slug: 'threads-that-tell-stories', title: 'Threads That Tell Stories', category: 'Craft Chronicles', image: 'blog-threads', excerpt: 'Centuries-old crafts that carry stories in every motif and material. Exploring their origins, symbolism, and evolving design language.' },
   { slug: 'crafting-cultural-memory', title: 'Crafting Cultural Memory', category: 'Craft Chronicles', image: 'blog-memory', excerpt: 'How traditional art forms preserve regional identity and heritage. A closer look at the techniques that define India’s living crafts.' },
   { slug: 'echoes-in-embroidery', title: 'Echoes in Embroidery', category: 'Craft Chronicles', image: 'blog-embroidery', excerpt: 'From royal ateliers to contemporary installations. Tracing the journey of intricate handcraft traditions.' },
-  { slug: 'hands-of-heritage', title: 'Hands of Heritage', category: 'Artisan Personal Journeys', image: 'blog-hands', excerpt: 'Meet the artisans whose skill is shaped by generations of learning. Their craft is not just work, it is legacy.' },
-  { slug: 'stories-behind-skill', title: 'Stories Behind Skill', category: 'Artisan Personal Journeys', image: 'blog-skill', excerpt: 'A glimpse into the lives, struggles and quiet dedication of master craftsmen.' },
-  { slug: 'from-workshop-to-wedding', title: 'From Workshop to Wedding', category: 'Artisan Personal Journeys', image: 'blog-workshop', excerpt: 'How artisans move from local practice to grand celebrations. A journey of growth, visibility and recognition.' },
-  { slug: 'traditions-that-breathe', title: 'Traditions That Breathe', category: 'Living Traditions', image: 'blog-traditions', excerpt: 'Art forms that continue to evolve while staying rooted in culture.' },
-  { slug: 'preserving-living-legacies', title: 'Preserving Living Legacies', category: 'Living Traditions', image: 'blog-legacies', excerpt: 'Why sustaining traditional skills matters for future generations.' },
-  { slug: 'crafted-celebrations', title: 'Crafted Celebrations', category: 'Weddings by Kalārika', image: 'blog-celebrations', excerpt: 'Weddings designed through storytelling and artisanal excellence.' },
-  { slug: 'artful-wedding-experiences', title: 'Artful Wedding Experiences', category: 'Weddings by Kalārika', image: 'blog-artful', excerpt: 'Handcrafted décor transforming venues into cultural narratives.' },
-  { slug: 'heritage-in-every-detail', title: 'Heritage in Every Detail', category: 'Weddings by Kalārika', image: 'blog-heritage', excerpt: 'From installations to rituals, every element is thoughtfully curated.' },
+  { slug: 'hands-of-heritage', title: 'Hands of Heritage', category: 'Artisan Personal Journeys', image: 'blog-hands', excerpt: 'Meet the artisans whose skill is shaped by generations of learning. Their craft is not just work it is legacy.' },
+  { slug: 'stories-behind-skill', title: 'Stories Behind Skill', category: 'Artisan Personal Journeys', image: 'blog-skill', excerpt: 'A glimpse into the lives, struggles, and quiet dedication of master craftsmen. Celebrating resilience, pride, and passion.' },
+  { slug: 'from-workshop-to-wedding', title: 'From Workshop to Wedding', category: 'Artisan Personal Journeys', image: 'blog-workshop', excerpt: 'How artisans transition from local practice to grand celebrations. A journey of growth, visibility, and recognition.' },
+  { slug: 'traditions-that-breathe', title: 'Traditions That Breathe', category: 'Living Traditions', image: 'blog-traditions', excerpt: 'Art forms that continue to evolve while staying rooted in culture. Discover how heritage remains relevant in modern spaces.' },
+  { slug: 'preserving-living-legacies', title: 'Preserving Living Legacies', category: 'Living Traditions', image: 'blog-legacies', excerpt: 'The importance of sustaining traditional skills for future generations. A dialogue between preservation and innovation.' },
+  { slug: 'crafted-celebrations', title: 'Crafted Celebrations', category: 'Weddings by Kalārika', image: 'blog-celebrations', excerpt: 'Weddings designed through storytelling and artisanal excellence. Where heritage becomes an immersive experience.' },
+  { slug: 'artful-wedding-experiences', title: 'Artful Wedding Experiences', category: 'Weddings by Kalārika', image: 'blog-artful', excerpt: 'Handcrafted décor transforming venues into cultural narratives. Celebrations rooted in meaning and design.' },
+  { slug: 'heritage-in-every-detail', title: 'Heritage in Every Detail', category: 'Weddings by Kalārika', image: 'blog-heritage', excerpt: 'From installations to rituals, every element is thoughtfully curated. A wedding that reflects tradition, artistry, and soul.' },
 ];
 
 export const jobs = [
