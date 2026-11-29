@@ -1,14 +1,14 @@
 // The 12-question design questionnaire, in 4 steps, and the logic that turns answers into a design direction.
 
 export type Option = { value: string; label: string; hint?: string; image?: string; swatch?: string[] };
-export type Question = { id: string; title: string; hint?: string; multi?: boolean; kind?: 'cards' | 'pills' | 'list' | 'swatch'; options: Option[] };
+export type Question = { id: string; title: string; short: string; hint?: string; multi?: boolean; kind?: 'cards' | 'pills' | 'list' | 'swatch' | 'rows'; options: Option[] };
 export type Step = { title: string; short: string; intro: string; questions: Question[] };
 
-const recommend: Option = { value: 'studio', label: 'Let the studio recommend', hint: 'We suggest options that suit your theme' };
+const recommend = (hint: string): Option => ({ value: 'studio', label: 'Let the studio recommend', hint });
 
 export const steps: Step[] = [
   { title: 'Your Aesthetic', short: 'Your aesthetic', intro: 'Start with the feeling you want. There are no wrong answers.', questions: [
-    { id: 'feel', title: 'How do you want your wedding to feel?', hint: 'Choose one', kind: 'cards', options: [
+    { id: 'feel', short: 'Feel', title: 'How do you want your wedding to feel?', hint: 'Choose one', kind: 'cards', options: [
       { value: 'royal', label: 'Grand and royal', hint: 'Opulent, regal and dramatic', image: 'q-royal' },
       { value: 'intimate', label: 'Warm and intimate', hint: 'Close, personal and cosy', image: 'q-intimate' },
       { value: 'modern', label: 'Modern and elegant', hint: 'Clean lines, refined details', image: 'q-modern' },
@@ -16,43 +16,44 @@ export const steps: Step[] = [
       { value: 'traditional', label: 'Traditional and rooted', hint: 'Rituals and heritage first', image: 'q-traditional' },
       { value: 'artistic', label: 'Creative and artistic', hint: 'Unexpected and expressive', image: 'q-artistic' },
     ] },
-    { id: 'detail', title: 'How detailed do you want the décor to be?', kind: 'list', options: [
+    { id: 'detail', short: 'Décor detail', title: 'How detailed do you want the décor to be?', hint: 'Choose one', kind: 'list', options: [
       { value: 'rich', label: 'Very detailed and rich', hint: 'Layered textures and ornament everywhere' },
       { value: 'balanced', label: 'Balanced and elegant', hint: 'Detail in focal points, calm elsewhere' },
       { value: 'simple', label: 'Simple with subtle details', hint: 'Minimal, with a few crafted touches' },
     ] },
   ] },
-  { title: 'Art & Craft Preferences', short: 'Art & craft', intro: 'Pick what you are drawn to. Not sure? Choose “Let the studio recommend”.', questions: [
-    { id: 'artLevel', title: 'How much do you want Indian art forms in your décor?', kind: 'list', options: [
+  { title: 'Art & Craft Preferences', short: 'Art & craft', intro: 'Pick what you are drawn to. Not sure? Choose “Let the studio recommend” and we will suggest options that suit your theme.', questions: [
+    { id: 'artLevel', short: 'Art forms in décor', title: 'How much do you want Indian art forms in your décor?', kind: 'list', options: [
       { value: 'accents', label: 'Small accents only', hint: 'A few touches in key details' },
       { value: 'key', label: 'Visible in key areas', hint: 'Stage, entrance and focal points' },
       { value: 'lead', label: 'The main highlight', hint: 'Art forms lead the whole look' },
     ] },
-    { id: 'artForms', title: 'Which art forms do you like most?', hint: 'Select all that apply', multi: true, kind: 'cards', options: [
+    { id: 'artForms', short: 'Art forms', title: 'Which art forms do you like most?', hint: 'Select all that apply', multi: true, kind: 'cards', options: [
       { value: 'zardosi', label: 'Zardosi embroidery', hint: 'Metal-thread embroidery on rich fabric', image: 'art-zardosi' },
       { value: 'meenakari', label: 'White metal / Meenakari', hint: 'Enamelled metalwork in bright colours', image: 'art-meenakari' },
       { value: 'warli', label: 'Warli painting', hint: 'White line art on earthy backgrounds', image: 'art-warli' },
       { value: 'rogan', label: 'Rogan painting', hint: 'Fine painted patterns from Kutch', image: 'art-rogan' },
-      recommend,
+      recommend('We suggest art forms for your theme'),
     ] },
-    { id: 'materials', title: 'Which materials do you prefer?', hint: 'Select all that apply', multi: true, kind: 'list', options: [
-      { value: 'fabric', label: 'Rich fabrics', hint: 'Silk, velvet and embroidery' },
-      { value: 'metal', label: 'Metallic finishes', hint: 'Gold, brass and white-metal accents' },
-      { value: 'painted', label: 'Hand-painted elements', hint: 'Painted panels, props and signage' },
-      { value: 'natural', label: 'Natural textures', hint: 'Wood, cane, jute and fresh florals' },
-      { value: 'mix', label: 'A mix of everything', hint: 'A layered blend of all four' },
+    { id: 'materials', short: 'Materials', title: 'Which materials do you prefer?', hint: 'Select all that apply', multi: true, kind: 'cards', options: [
+      { value: 'fabric', label: 'Rich fabrics', hint: 'Silk, velvet and embroidery', image: 'm-fabric' },
+      { value: 'metal', label: 'Metallic finishes', hint: 'Gold, brass and white-metal accents', image: 'm-metal' },
+      { value: 'painted', label: 'Hand-painted elements', hint: 'Painted panels, props and signage', image: 'm-painted' },
+      { value: 'natural', label: 'Natural textures', hint: 'Wood, cane, jute and fresh florals', image: 'm-natural' },
+      { value: 'mix', label: 'A mix of everything', hint: 'A layered blend of all four', image: 'm-mix' },
+      recommend('We pick materials for your theme'),
     ] },
   ] },
   { title: 'Colour & Setting', short: 'Colour & setting', intro: 'Tell us about the palette, the place and the size of your celebration.', questions: [
-    { id: 'palette', title: 'Which colour palette do you prefer?', hint: 'Choose one', kind: 'swatch', options: [
-      { value: 'ivory', label: 'Ivory and gold', hint: 'Soft, timeless, luminous', swatch: ['#fdf4e9', '#f6c892', '#c3a779'] },
-      { value: 'jewel', label: 'Deep reds and jewel tones', hint: 'Rich and celebratory', swatch: ['#6b0204', '#842c2e', '#f6c892'] },
+    { id: 'palette', short: 'Colour palette', title: 'Which colour palette do you prefer?', hint: 'Choose one', kind: 'swatch', options: [
+      { value: 'ivory', label: 'Ivory and gold', hint: 'Soft, timeless, luminous', swatch: ['#f0e9dd', '#fbe9d3', '#b49157'] },
+      { value: 'jewel', label: 'Deep reds and jewel tones', hint: 'Rich and celebratory', swatch: ['#6b0204', '#0c174a', '#27301e'] },
       { value: 'pastel', label: 'Soft pastels', hint: 'Light and romantic', swatch: ['#fbe9d3', '#e1cccd', '#ced1db'] },
-      { value: 'earthy', label: 'Earthy neutrals', hint: 'Warm and grounded', swatch: ['#e1d3bc', '#b49157', '#4b5243'] },
-      { value: 'black', label: 'Black with metallic accents', hint: 'Bold and dramatic', swatch: ['#02050f', '#b49157', '#f6c892'] },
-      { ...recommend, swatch: [] },
+      { value: 'earthy', label: 'Earthy neutrals', hint: 'Warm and grounded', swatch: ['#e1d3bc', '#93978e', '#907446'] },
+      { value: 'black', label: 'Black with metallic accents', hint: 'Bold and dramatic', swatch: ['#150001', '#b49157', '#02050f'] },
+      { ...recommend('We suggest a palette for your theme'), swatch: [] },
     ] },
-    { id: 'venue', title: 'What type of venue are you planning?', kind: 'cards', options: [
+    { id: 'venue', short: 'Venue', title: 'What type of venue are you planning?', hint: 'Choose one', kind: 'cards', options: [
       { value: 'palace', label: 'Palace or heritage property', hint: 'Historic halls and courtyards', image: 'v-palace' },
       { value: 'ballroom', label: 'Luxury hotel ballroom', hint: 'Indoor, polished, large', image: 'v-ballroom' },
       { value: 'garden', label: 'Outdoor garden', hint: 'Lawns and open air', image: 'v-garden' },
@@ -60,24 +61,24 @@ export const steps: Step[] = [
       { value: 'destination', label: 'Destination venue', hint: 'Travel for the celebration', image: 'v-destination' },
       { value: 'estate', label: 'Private estate', hint: 'A home or farmhouse', image: 'v-estate' },
     ] },
-    { id: 'guests', title: 'Expected number of guests', kind: 'pills', options: ['Under 150', '150–300', '300–600', '600–800', '800–1000', '1000+'].map((v) => ({ value: v, label: v })) },
+    { id: 'guests', short: 'Guests', title: 'Expected number of guests', hint: 'Choose one', kind: 'pills', options: ['Under 150', '150–300', '300–600', '600–800', '800–1000', '1000+'].map((v) => ({ value: v, label: v })) },
   ] },
   { title: 'Experience', short: 'Experience', intro: 'A few last questions about what matters most to you.', questions: [
-    { id: 'remember', title: 'What do you want guests to remember most?', hint: 'Choose one', kind: 'list', options: [
+    { id: 'remember', short: 'Most memorable', title: 'What do you want guests to remember most?', hint: 'Choose one', kind: 'list', options: [
       { value: 'grandeur', label: 'The grandeur' }, { value: 'culture', label: 'The cultural elements' }, { value: 'aesthetic', label: 'The overall aesthetic' },
       { value: 'emotion', label: 'The emotional moments' }, { value: 'installations', label: 'The unique installations' },
     ] },
-    { id: 'installation', title: 'Would you like a handcrafted statement installation?', kind: 'list', options: [
+    { id: 'installation', short: 'Statement installation', title: 'Would you like a handcrafted statement installation?', hint: 'Choose one', kind: 'list', options: [
       { value: 'large', label: 'Yes, a large statement piece', hint: 'A centrepiece guests will talk about' },
       { value: 'subtle', label: 'Yes, something subtle', hint: 'A crafted touch in one key space' },
       { value: 'none', label: 'Not necessary', hint: 'Focus on the overall décor' },
     ] },
-    { id: 'looking', title: 'What are you looking for?', kind: 'list', options: [
+    { id: 'looking', short: 'Looking for', title: 'What are you looking for?', hint: 'Choose one', kind: 'rows', options: [
       { value: 'full', label: 'Full wedding design and complete execution' },
       { value: 'concept', label: 'A personalised design concept before deciding' },
       { value: 'exploring', label: 'I’m exploring ideas for now' },
     ] },
-    { id: 'budget', title: 'How would you describe your wedding décor budget?', hint: 'Choose one. This only helps us suggest suitable options.', kind: 'list', options: [
+    { id: 'budget', short: 'Budget approach', title: 'How would you describe your wedding décor budget?', hint: 'Choose one. This only helps us suggest suitable options.', kind: 'rows', options: [
       { value: 'premium', label: 'I’m comfortable investing in premium, customised design' },
       { value: 'balanced', label: 'I prefer a balanced approach' },
       { value: 'options', label: 'I’d like to understand options first' },

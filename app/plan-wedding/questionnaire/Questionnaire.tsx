@@ -2,12 +2,14 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import Pic from '@/components/Pic';
-import { Choice } from '@/components/ui';
 import { Answers, Question, allQuestions, labelFor, steps } from '@/lib/questionnaire';
 import { useStored } from '@/lib/store';
 import { submit } from '@/lib/api';
 import { contact } from '@/lib/data';
+
+const Mark = ({ multi, on }: { multi?: boolean; on: boolean }) =>
+  multi ? (on ? <img src="/figma/check-on.svg" alt="" width={20} height={20} className="q-mark" /> : <span className="q-box" />)
+    : <img src={on ? '/figma/radio-on.svg' : '/figma/radio-off.svg'} alt="" width={20} height={20} className="q-mark" />;
 
 export default function Questionnaire() {
   const router = useRouter();
@@ -15,7 +17,8 @@ export default function Questionnaire() {
   const [step, setStep] = useState(0); // 0..3, 4 = review
   const [missing, setMissing] = useState<string[]>([]);
   const top = useRef<HTMLDivElement>(null);
-  useEffect(() => { top.current?.scrollIntoView({ behavior: 'smooth' }); }, [step]);
+  const first = useRef(true);
+  useEffect(() => { if (first.current) { first.current = false; return; } top.current?.scrollIntoView({ behavior: 'smooth' }); }, [step]);
 
   const pick = (q: Question, v: string) => {
     if (q.multi) {
@@ -32,68 +35,83 @@ export default function Questionnaire() {
     setStep(step + 1);
   };
   const numberOf = (id: string) => allQuestions.findIndex((q) => q.id === id) + 1;
-  const first = steps.slice(0, Math.min(step, 4)).reduce((n, s) => n + s.questions.length, 0) + 1;
+  const firstQ = steps.slice(0, Math.min(step, 4)).reduce((n, s) => n + s.questions.length, 0) + 1;
+  const allDone = allQuestions.every((q) => answered(q.id));
+
+  const option = (q: Question) => q.options.map((o) => {
+    const on = isOn(q, o.value);
+    const props = { key: o.value, type: 'button' as const, onClick: () => pick(q, o.value), 'aria-pressed': on };
+    const label = <span className="q-label"><Mark multi={q.multi} on={on} /><span>{o.label}</span></span>;
+    if (q.kind === 'cards' || q.kind === 'swatch') {
+      const top = o.value === 'studio' ? <div className={'q-studio' + (q.kind === 'swatch' ? ' short' : '')}><img src="/figma/studio-mark.svg" alt="" width={55} height={55} /></div>
+        : q.kind === 'swatch' ? <div className="q-swatch">{o.swatch!.map((c) => <i key={c} style={{ background: c }} />)}</div>
+        : <div className="q-img"><img src={`/figma/${o.image}.jpg`} alt="" /></div>;
+      return <button {...props} className={'q-card' + (on ? ' on' : '')}>{top}<span className="q-card-body">{label}{o.hint && <small>{o.hint}</small>}</span></button>;
+    }
+    if (q.kind === 'pills') return <button {...props} className={'q-pill' + (on ? ' on' : '')}>{label}</button>;
+    if (q.kind === 'rows') return <button {...props} className={'q-row' + (on ? ' on' : '')}>{label}</button>;
+    return <button {...props} className={'q-tile' + (on ? ' on' : '')}>{label}{o.hint && <small>{o.hint}</small>}</button>;
+  });
 
   return (
-    <section className="section" ref={top} style={{ scrollMarginTop: 90 }}>
-      <div className="wrap stack gap-32" style={{ maxWidth: 1000 }}>
-        <div className="row between start wrap-row gap-16">
-          <div className="stack gap-8"><h1 className="h1">Wedding Design Questionnaire</h1><p className="meta">12 questions in 4 short steps · About 3 minutes · Your answers are saved as you go</p></div>
-          <a className="btn out sm" href={contact.phoneHref}>📞 Call us for assistance</a>
+    <div>
+      <section className="ab-hero plain q-hero">
+        <img src="/figma/q-hero.jpg" alt="" />
+        <div className="ab-hero-in" style={{ gap: 16 }}>
+          <h1 className="h1" style={{ maxWidth: 507 }}>Wedding Design Questionnaire</h1>
+          <p className="tagline">Answer a few guided questions about your preferences, venue, and aesthetic direction. Your responses will help us curate a personalised wedding concept rooted in craft and tailored to your celebration.</p>
+          <a className="btn gold-out" href={contact.phoneHref} style={{ width: 'fit-content' }}>Call Us For Assistance</a>
         </div>
+      </section>
+      <div ref={top} className="wrap q-head" style={{ scrollMarginTop: 90 }}>
+        <p className="meta">12 questions in 4 short steps · About 3 minutes · Your answers are saved as you go</p>
         <div className="stack gap-12">
-          <div className="row between"><strong className="maroon">{step < 4 ? `Step ${step + 1} of 4` : 'Review'}</strong>{step < 4 && <span className="meta">Questions {first}–{first + steps[step].questions.length - 1} of 12</span>}</div>
-          <div className="steps" style={{ gridTemplateColumns: 'repeat(4, 1fr)' }}>
-            {steps.map((s, i) => <div key={s.short} className={i < step ? 'done' : i === step ? 'now' : ''}>{i < step ? '✓ ' : ''}{s.short}</div>)}
+          <div className="q-prog-label"><b>{step < 4 ? `Step ${step + 1} of 4` : 'Review'}</b><span>·</span><span>{step < 4 ? `Questions ${firstQ}–${firstQ + steps[step].questions.length - 1} of 12` : allDone ? 'All 12 questions answered' : 'Some questions still need an answer'}</span></div>
+          <div className="q-stepper">
+            {steps.map((s, i) => {
+              const done = i < step; const now = i === step;
+              return <div key={s.short} className={done ? 'done' : now ? 'now' : ''}><i />{done ? <span className="q-done"><img src="/figma/check-sm.svg" alt="" width={14} height={14} />{s.short}</span> : <span>{s.short}</span>}</div>;
+            })}
           </div>
-        </div>
-
-        {step < 4 ? (
-          <div className="card line stack gap-40" style={{ background: 'var(--white)' }}>
-            <div className="stack gap-8"><h2 className="h3">{steps[step].title}</h2><p className="b1 muted">{steps[step].intro}</p></div>
-            {steps[step].questions.map((q) => (
-              <fieldset key={q.id} className="stack gap-16" style={{ border: 0, margin: 0, padding: 0 }} aria-invalid={missing.includes(q.id)}>
-                <legend className="h4 ink" style={{ marginBottom: 6 }}>{numberOf(q.id)}. {q.title}</legend>
-                {q.hint && <span className="b2">{q.hint}</span>}
-                {missing.includes(q.id) && <span className="error">Please choose an answer to continue.</span>}
-                {q.kind === 'cards' && (
-                  <div className="grid g3" style={{ gap: 16 }}>{q.options.map((o) => (
-                    <button key={o.value} type="button" className={'pic-choice' + (isOn(q, o.value) ? ' on' : '')} onClick={() => pick(q, o.value)} aria-pressed={isOn(q, o.value)}>
-                      {o.image ? <Pic name={o.image} alt={o.label} ratio="3/2" /> : <div className="pic" style={{ aspectRatio: '3/2', display: 'grid', placeItems: 'center', color: 'var(--p1)', fontSize: 28 }}>✦</div>}
-                      <span className="row gap-12 start"><span className={'mark' + (q.multi ? ' sq' : '')} /><span><b className="maroon">{o.label}</b>{o.hint && <small style={{ display: 'block', color: 'var(--muted)' }}>{o.hint}</small>}</span></span>
-                    </button>))}</div>
-                )}
-                {q.kind === 'swatch' && (
-                  <div className="grid g3" style={{ gap: 16 }}>{q.options.map((o) => (
-                    <button key={o.value} type="button" className={'pic-choice' + (isOn(q, o.value) ? ' on' : '')} onClick={() => pick(q, o.value)} aria-pressed={isOn(q, o.value)}>
-                      {o.swatch && o.swatch.length ? <div className="swatch">{o.swatch.map((c) => <i key={c} style={{ background: c }} />)}</div> : <div className="swatch" style={{ background: 'var(--p2-l20)', display: 'grid', placeItems: 'center', color: 'var(--p1)' }}>✦</div>}
-                      <span className="row gap-12 start"><span className="mark" /><span><b className="maroon">{o.label}</b><small style={{ display: 'block', color: 'var(--muted)' }}>{o.hint}</small></span></span>
-                    </button>))}</div>
-                )}
-                {q.kind === 'pills' && <div className="row gap-12 wrap-row">{q.options.map((o) => <Choice key={o.value} on={isOn(q, o.value)} label={o.label} onClick={() => pick(q, o.value)} />)}</div>}
-                {q.kind === 'list' && <div className="grid g2" style={{ gap: 12 }}>{q.options.map((o) => <Choice key={o.value} multi={q.multi} on={isOn(q, o.value)} label={o.label} hint={o.hint} onClick={() => pick(q, o.value)} />)}</div>}
-              </fieldset>
-            ))}
-          </div>
-        ) : (
-          <div className="card line stack gap-24" style={{ background: 'var(--white)' }}>
-            <div className="stack gap-8"><h2 className="h3">Check your answers</h2><p className="b1 muted">Change anything before you see your design direction.</p></div>
-            {steps.map((s, i) => (
-              <div key={s.title} className="card stack gap-12">
-                <div className="row between"><h3 className="h4">{s.title}</h3><button className="link" style={{ background: 'none', border: 0 }} onClick={() => setStep(i)}>✎ Change</button></div>
-                {s.questions.map((q) => <div key={q.id} className="row gap-16 start wrap-row"><span className="b2" style={{ flex: '0 0 300px', maxWidth: '100%' }}>{numberOf(q.id)}. {q.title}</span><strong className="b1">{labelFor(q.id, answers[q.id])}</strong></div>)}
-              </div>
-            ))}
-          </div>
-        )}
-
-        <div className="row between gap-16 wrap-row">
-          {step === 0 ? <Link className="btn out" href="/plan-wedding/">← Plan Wedding</Link> : <button className="btn out" onClick={() => setStep(step - 1)}>← Back</button>}
-          {step < 3 && <button className="btn" onClick={next}>Next: {steps[step + 1].short} →</button>}
-          {step === 3 && <button className="btn" onClick={next}>Review Answers →</button>}
-          {step === 4 && <button className="btn" onClick={async () => { await submit('questionnaire', answers); router.push('/plan-wedding/result/'); }}>See My Design Direction →</button>}
         </div>
       </div>
-    </section>
+
+      <section className="wrap q-body">
+        {step < 4 ? (
+          <>
+            <div className="stack gap-8"><h2 className="h3 maroon">{steps[step].title}</h2><p className="b1 ink" style={{ margin: 0 }}>{steps[step].intro}</p></div>
+            {steps[step].questions.map((q) => (
+              <fieldset key={q.id} className="q-q" aria-invalid={missing.includes(q.id)}>
+                <div className="q-qhead"><legend className="h4 maroon">{numberOf(q.id)}. {q.title}</legend>{q.hint && <span className="meta">{q.hint}</span>}</div>
+                {missing.includes(q.id) && <span className="error">Please choose an answer to continue.</span>}
+                <div className={'q-opts k-' + (q.kind ?? 'list')}>{option(q)}</div>
+              </fieldset>
+            ))}
+          </>
+        ) : (
+          <>
+            <div className="stack gap-8"><h2 className="h3 maroon">Review Your Answers</h2><p className="b1 ink" style={{ margin: 0 }}>Check your choices before we create your design direction. Use Edit to change any step.</p></div>
+            <div className="q-review">
+              {steps.map((s, i) => (
+                <div key={s.title} className="q-rcard">
+                  <div className="q-rhead"><h3 className="h5 maroon">Step {i + 1} · {s.short}</h3><button onClick={() => setStep(i)}>Edit</button></div>
+                  <hr />
+                  {s.questions.map((q) => <div key={q.id} className="q-rrow"><span className="meta">{q.short}</span><span className="b1 ink">{labelFor(q.id, answers[q.id])}</span></div>)}
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+
+        <div className="q-nav">
+          {step === 0 ? <Link className="btn out" href="/plan-wedding/">← Plan Wedding</Link> : <button className="btn out" onClick={() => setStep(step - 1)}>{step === 4 ? '← Back to Step 4' : '← Back'}</button>}
+          <span className="q-spacer" />
+          <span className="meta">{step < 3 ? `Next: ${steps[step + 1].short}` : step === 3 ? 'Next: Review your answers' : 'You can still edit after this'}</span>
+          {step < 3 && <button className="btn" onClick={next}>Continue →</button>}
+          {step === 3 && <button className="btn" onClick={next}>Review Answers →</button>}
+          {step === 4 && <button className="btn" disabled={!allDone} onClick={async () => { await submit('questionnaire', answers); router.push('/plan-wedding/result/'); }}>See My Design Direction</button>}
+        </div>
+      </section>
+    </div>
   );
 }
