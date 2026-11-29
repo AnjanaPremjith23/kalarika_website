@@ -50,7 +50,7 @@ export function Moments() {
         </div>
         <p className="h5 ink center m-cap">{moments[i][1]}</p>
       </div>
-      <button className="arrow" aria-label="Next" onClick={() => setI((i + 1) % n)}><img src="/figma/arrow-right.svg" alt="" /></button>
+      <button className="arrow" aria-label="Next" onClick={() => setI((i + 1) % n)}><img src="/figma/arrow-right.svg" alt="" style={{ transform: 'rotate(180deg)' }} /></button>
     </div>
   );
 }
@@ -77,7 +77,7 @@ export function Testimonies() {
             <figcaption><span className="quote-text">{t.who}</span><Link href="/weddings/" className="t-more">Read More →</Link></figcaption>
           </div>
         </figure>
-        <button className="arrow" aria-label="Next" onClick={() => setI((i + 1) % n)}><img src="/figma/arrow-right.svg" alt="" /></button>
+        <button className="arrow" aria-label="Next" onClick={() => setI((i + 1) % n)}><img src="/figma/arrow-right.svg" alt="" style={{ transform: 'rotate(180deg)' }} /></button>
       </div>
       <div className="dots maroon">{testimonies.map((x, k) => <button key={k} aria-label={`Testimony ${k + 1}`} className={k === i ? 'on' : ''} onClick={() => setI(k)} />)}</div>
     </div>
