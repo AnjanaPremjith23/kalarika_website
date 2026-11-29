@@ -460,3 +460,25 @@ textarea.input { padding: 14px 18px; min-height: 120px; resize: vertical; }
 .bl-card .h4 { color: var(--p1); } .bl-card .b1 { color: #842c2e; margin: 0; }
 .bl-img { height: 234px; border-radius: 8px; overflow: hidden; position: relative; }
 @media (max-width: 900px) { .bl-feat { flex-direction: column; padding: 20px; } .bl-feat-text { width: 100%; gap: 24px; } .bl-grid { grid-template-columns: 1fr; } }
+
+/* Blog article */
+.ba { padding: 64px 0 80px; display: flex; flex-direction: column; align-items: center; gap: 40px; }
+.ba-head, .ba-article { width: min(760px, 100% - 32px); display: flex; flex-direction: column; align-items: flex-start; }
+.ba-head { gap: 16px; } .ba-article { gap: 24px; }
+.ba-back, .ba-read { font-weight: 500; font-size: 16px; line-height: 18px; letter-spacing: .6px; color: var(--p1); }
+.ba-chip { background: #fbe9d3; color: var(--p1); border-radius: 999px; padding: 6px 14px; font-weight: 500; font-size: 16px; line-height: 18px; letter-spacing: .6px; }
+.ba-hero { width: min(1200px, 100% - 32px); height: 560px; border-radius: 20px; overflow: hidden; }
+.ba-hero img, .ba-card-img > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ba-article .intro { color: var(--ink); }
+.ba-quote { margin: 0; border-left: 4px solid var(--p1); padding: 8px 0 8px 28px; font-family: var(--f-serif); font-style: italic; font-size: 20px; line-height: 30px; color: var(--p1); }
+.ba-imgs-wrap { display: flex; flex-direction: column; gap: 24px; width: 100%; }
+.ba-imgs { display: flex; gap: 20px; } .ba-img { flex: 1; height: 300px; border-radius: 20px; overflow: hidden; position: relative; }
+.ba-caption { font-family: var(--f-serif); font-size: 16px; line-height: 24px; letter-spacing: .2px; color: var(--muted); margin: 0; }
+.ba-more { width: min(1200px, 100% - 32px); display: flex; flex-direction: column; gap: 20px; padding-top: 56px; }
+.ba-more .h3 { color: var(--ink); }
+.ba-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.ba-card { background: #fdf4e9; border-radius: 20px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.ba-card-img { height: 220px; border-radius: 20px; overflow: hidden; position: relative; }
+.ba-help { margin-top: 40px; background: var(--p1); border-radius: 8px; width: min(624px, 100% - 32px); padding: 24px 48px; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
+.ba-help .h3, .ba-help .b1 { color: var(--p2); margin: 0; } .ba-help .btn { padding: 10px; }
+@media (max-width: 900px) { .ba-hero { height: 300px; } .ba-imgs { flex-direction: column; } .ba-cards { grid-template-columns: 1fr; } .ba-help { padding: 24px; } }

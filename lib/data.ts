@@ -156,28 +156,30 @@ export const weddings: Wedding[] = [
     text: 'A Jaipur celebration inspired by warm earthy tones and intricate gold detailing. Zardosi embroidery and handcrafted metal accents defined the ceremony space. A vibrant yet balanced wedding that honoured tradition with refined execution.' },
 ];
 
-export type Blog = { slug: string; title: string; excerpt: string; category: string; image: string; body?: { h?: string; p?: string; quote?: string }[] };
+export type Blog = { slug: string; title: string; excerpt: string; category: string; image: string; dek?: string; short?: string; hero?: string; body?: { h?: string; p?: string; quote?: string; imgs?: boolean; caption?: string }[] };
 export const blogCategories = ['All', 'Craft Chronicles', 'Artisan Personal Journeys', 'Living Traditions', 'Weddings by Kalārika'];
 export const blogs: Blog[] = [
-  { slug: 'rituals-in-art', title: 'Rituals in Art', category: 'Living Traditions', image: 'blog-rituals',
+  { slug: 'rituals-in-art', title: 'Rituals in Art', category: 'Living Traditions', image: 'blog-rituals', hero: 'ba-hero',
+    dek: 'How Indian wedding rituals are told through craft, from embroidered symbols to painted stories.',
     excerpt: 'Where craftsmanship meets customs and community traditions. Exploring art forms that shape ceremonies and celebrations.',
     body: [
       { p: 'Every Indian wedding is a sequence of rituals, and almost every ritual has a craft attached to it. The turmeric of the Haldi, the patterns of the Mehendi, the sacred fire beneath the mandap: each moment has been shaped for centuries by the hands of artisans.' },
       { h: 'Symbols you can touch' },
-      { p: 'Embroidery has always carried meaning. A peacock stands for love and beauty, a lotus for purity, a mango motif for abundance. When these symbols are stitched into a canopy or a bridal dupatta, they turn a blessing into something the couple can hold and keep.' },
+      { p: 'Embroidery has always carried meaning. A peacock stands for love and beauty, a lotus for purity, a mango motif for fertility and abundance. When these symbols are stitched into a canopy or a bridal dupatta, they turn a blessing into something the couple can hold and keep.' },
       { quote: 'A wedding is a ritual first and a celebration second. Craft is how the ritual becomes something you can see and keep.' },
       { h: 'Painted stories' },
-      { p: 'Folk painting traditions such as Warli, Madhubani and Pichwai began on the walls of homes, often painted for weddings and festivals. Today, the same stories of harvests, gods and marriage processions appear on backdrops, invitations and welcome boards.' },
+      { p: 'Folk painting traditions such as Warli, Madhubani and Pichwai began on the walls of homes, often painted by women for weddings and festivals. Today, the same stories of harvests, gods and marriage processions appear on backdrops, invitations and welcome boards.' },
+      { imgs: true, caption: 'Left: guests celebrating at a Sangeet. Right: a weaver at the loom, where many wedding textiles begin.' },
       { h: 'Keeping the craft alive' },
       { p: 'When a wedding uses real handcraft, it does more than look beautiful. It gives artisans fair, steady work and keeps skills alive that might otherwise fade. At Kalārika, every couple meets the story of the craft behind their décor, so the meaning travels with the piece long after the celebration ends.' },
     ] },
-  { slug: 'threads-that-tell-stories', title: 'Threads That Tell Stories', category: 'Craft Chronicles', image: 'blog-threads', excerpt: 'Centuries-old crafts that carry stories in every motif and material. Exploring their origins, symbolism, and evolving design language.' },
+  { slug: 'threads-that-tell-stories', short: 'Centuries-old crafts that carry stories in every motif.', title: 'Threads That Tell Stories', category: 'Craft Chronicles', image: 'blog-threads', excerpt: 'Centuries-old crafts that carry stories in every motif and material. Exploring their origins, symbolism, and evolving design language.' },
   { slug: 'crafting-cultural-memory', title: 'Crafting Cultural Memory', category: 'Craft Chronicles', image: 'blog-memory', excerpt: 'How traditional art forms preserve regional identity and heritage. A closer look at the techniques that define India’s living crafts.' },
-  { slug: 'echoes-in-embroidery', title: 'Echoes in Embroidery', category: 'Craft Chronicles', image: 'blog-embroidery', excerpt: 'From royal ateliers to contemporary installations. Tracing the journey of intricate handcraft traditions.' },
+  { slug: 'echoes-in-embroidery', short: 'From royal ateliers to modern installations.', title: 'Echoes in Embroidery', category: 'Craft Chronicles', image: 'blog-embroidery', excerpt: 'From royal ateliers to contemporary installations. Tracing the journey of intricate handcraft traditions.' },
   { slug: 'hands-of-heritage', title: 'Hands of Heritage', category: 'Artisan Personal Journeys', image: 'blog-hands', excerpt: 'Meet the artisans whose skill is shaped by generations of learning. Their craft is not just work it is legacy.' },
   { slug: 'stories-behind-skill', title: 'Stories Behind Skill', category: 'Artisan Personal Journeys', image: 'blog-skill', excerpt: 'A glimpse into the lives, struggles, and quiet dedication of master craftsmen. Celebrating resilience, pride, and passion.' },
   { slug: 'from-workshop-to-wedding', title: 'From Workshop to Wedding', category: 'Artisan Personal Journeys', image: 'blog-workshop', excerpt: 'How artisans transition from local practice to grand celebrations. A journey of growth, visibility, and recognition.' },
-  { slug: 'traditions-that-breathe', title: 'Traditions That Breathe', category: 'Living Traditions', image: 'blog-traditions', excerpt: 'Art forms that continue to evolve while staying rooted in culture. Discover how heritage remains relevant in modern spaces.' },
+  { slug: 'traditions-that-breathe', short: 'Art forms that evolve while staying rooted in culture.', title: 'Traditions That Breathe', category: 'Living Traditions', image: 'blog-traditions', excerpt: 'Art forms that continue to evolve while staying rooted in culture. Discover how heritage remains relevant in modern spaces.' },
   { slug: 'preserving-living-legacies', title: 'Preserving Living Legacies', category: 'Living Traditions', image: 'blog-legacies', excerpt: 'The importance of sustaining traditional skills for future generations. A dialogue between preservation and innovation.' },
   { slug: 'crafted-celebrations', title: 'Crafted Celebrations', category: 'Weddings by Kalārika', image: 'blog-celebrations', excerpt: 'Weddings designed through storytelling and artisanal excellence. Where heritage becomes an immersive experience.' },
   { slug: 'artful-wedding-experiences', title: 'Artful Wedding Experiences', category: 'Weddings by Kalārika', image: 'blog-artful', excerpt: 'Handcrafted décor transforming venues into cultural narratives. Celebrations rooted in meaning and design.' },
