@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { submit } from '@/lib/api';
 
-const heroSlides = ['home-hero', 'moment-1', 'moment-2', 'moment-4', 'moment-5'];
+const heroSlides = ['home-hero', 'home-hero-2', 'home-hero-3', 'home-hero-4', 'home-hero-5'];
 
 export function HomeHero() {
   const [i, setI] = useState(0);
