@@ -55,11 +55,11 @@ export function Moments() {
   );
 }
 
-const testimonies = [
+const testimonies: { img: string; pos?: string; quote: string; who: string }[] = [
   { img: 'testimony-1', quote: '“Kalarika brought our wedding vision to life in the most beautiful way. Every detail felt rooted in tradition yet thoughtfully designed for us. It truly felt personal, elegant, and unforgettable.”', who: '-Vidhi & Darshan' },
   { img: 'moment-3', quote: '“The artisans’ work made our wedding unforgettable. Our guests still talk about the hand-painted Warli backdrop.”', who: '-Samya & Arjun' },
-  { img: 'moment-5', quote: '“Clear pricing, constant updates and a team that genuinely cared. We always knew what was happening.”', who: '-Megha & Kunal' },
-  { img: 'moment-4', quote: '“Every corner of the venue told a story. It felt like our families’ traditions, made beautiful.”', who: '-Riya & Kabir' },
+  { img: 'testimony-3', quote: '“Clear pricing, constant updates and a team that genuinely cared. We always knew what was happening.”', who: '-Megha & Kunal' },
+  { img: 'testimony-4', pos: 'center 35%', quote: '“Every corner of the venue told a story. It felt like our families’ traditions, made beautiful.”', who: '-Riya & Kabir' },
 ];
 
 export function Testimonies() {
@@ -71,7 +71,7 @@ export function Testimonies() {
       <div className="t-row">
         <button className="arrow" aria-label="Previous" onClick={() => setI((i - 1 + n) % n)}><img src="/figma/arrow-left.svg" alt="" /></button>
         <figure className="t-card">
-          <img src={`/figma/${t.img}.jpg`} alt="" />
+          <img src={`/figma/${t.img}.jpg`} alt="" style={t.pos ? { objectPosition: t.pos } : undefined} />
           <div className="t-body">
             <blockquote className="quote-text">{t.quote}</blockquote>
             <figcaption><span className="quote-text">{t.who}</span><Link href="/weddings/" className="t-more">Read More →</Link></figcaption>
